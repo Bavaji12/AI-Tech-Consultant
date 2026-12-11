@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ai_tech_consultant
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./shared-docs/db-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_tech_consultant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  task1-knowledge-brain:
+    build: ./task1-knowledge-brain
+    environment:
+      PORT: 8001
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/ai_tech_consultant
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local-hybrid}
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  task2-inbox-agent:
+    build: ./task2-inbox-agent
+    environment:
+      PORT: 8002
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/ai_tech_consultant
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      KNOWLEDGE_BRAIN_URL: http://task1-knowledge-brain:8001
+    ports:
+      - "8002:8002"
+    depends_on:
+      - postgres
+      - task1-knowledge-brain
+
+  task3-meeting-to-scope:
+    build: ./task3-meeting-to-scope
+    environment:
+      PORT: 8003
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/ai_tech_consultant
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      KNOWLEDGE_BRAIN_URL: http://task1-knowledge-brain:8001
+    ports:
+      - "8003:8003"
+    depends_on:
+      - postgres
+      - task1-knowledge-brain
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - task1-knowledge-brain
+      - task2-inbox-agent
+      - task3-meeting-to-scope
+
+volumes:
+  pgdata:

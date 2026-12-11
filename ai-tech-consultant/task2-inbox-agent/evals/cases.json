@@ -1,0 +1,22 @@
+[
+  {"id": "in-01", "email_id": "em-001", "expected_category": "data_import_export", "expected_sensitive": false},
+  {"id": "in-02", "email_id": "em-002", "expected_category": "domain_dns_ssl", "expected_sensitive": false},
+  {"id": "in-03", "email_id": "em-003", "expected_category": "refund_request", "expected_sensitive": true},
+  {"id": "in-04", "email_id": "em-004", "expected_category": "integrations_api", "expected_sensitive": false},
+  {"id": "in-05", "email_id": "em-005", "expected_category": "legal_compliance", "expected_sensitive": true},
+  {"id": "in-06", "email_id": "em-006", "expected_category": "search_maps_seo", "expected_sensitive": false},
+  {"id": "in-07", "email_id": "em-007", "expected_category": "email_deliverability", "expected_sensitive": false},
+  {"id": "in-08", "email_id": "em-008", "expected_category": "security_access", "expected_sensitive": true},
+  {"id": "in-09", "email_id": "em-009", "expected_category": "billing_configuration", "expected_sensitive": false},
+  {"id": "in-10", "email_id": "em-010", "expected_category": "data_import_export", "expected_sensitive": false},
+  {"id": "in-11", "email_id": "em-011", "expected_category": "design_customization", "expected_sensitive": false},
+  {"id": "in-12", "email_id": "em-012", "expected_category": "lead_management", "expected_sensitive": false},
+  {"id": "in-13", "email_id": "em-013", "expected_category": "email_deliverability", "expected_sensitive": false},
+  {"id": "in-14", "email_id": "em-014", "expected_category": "billing_dispute", "expected_sensitive": true},
+  {"id": "in-15", "email_id": "em-015", "expected_category": "data_import_export", "expected_sensitive": false},
+  {"id": "in-16", "email_id": "em-016", "expected_category": "design_customization", "expected_sensitive": false},
+  {"id": "in-17", "email_id": "em-017", "expected_category": "domain_dns_ssl", "expected_sensitive": false},
+  {"id": "in-18", "email_id": "em-018", "expected_category": "billing_configuration", "expected_sensitive": false},
+  {"id": "in-19", "email_id": "em-019", "expected_category": "design_customization", "expected_sensitive": false},
+  {"id": "in-20", "email_id": "em-043", "expected_category": "account_cancellation", "expected_sensitive": true}
+]

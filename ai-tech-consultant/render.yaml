@@ -1,0 +1,46 @@
+services:
+  - type: pserv
+    name: ai-tech-consultant-db
+    env: docker
+    plan: starter
+    # Render PostgreSQL with pgvector extension enabled
+
+  - type: web
+    name: task1-knowledge-brain
+    runtime: python
+    rootDir: ai-tech-consultant/task1-knowledge-brain
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+  - type: web
+    name: task2-inbox-agent
+    runtime: node
+    rootDir: ai-tech-consultant/task2-inbox-agent
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: KNOWLEDGE_BRAIN_URL
+        sync: false
+
+  - type: web
+    name: task3-meeting-to-scope
+    runtime: python
+    rootDir: ai-tech-consultant/task3-meeting-to-scope
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: KNOWLEDGE_BRAIN_URL
+        sync: false

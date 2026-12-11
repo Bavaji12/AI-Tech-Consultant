@@ -1,0 +1,22 @@
+[
+  {"id": "kb-01", "question": "How do I import member categories via CSV in Brilliant Directories?", "expected_keywords": ["csv", "categories", "import"], "should_escalate": false},
+  {"id": "kb-02", "question": "Can I send a mass email campaign directly from Brilliant Directories?", "expected_keywords": ["email", "campaign"], "should_escalate": false},
+  {"id": "kb-03", "question": "How do I configure email forwarders for my directory domain?", "expected_keywords": ["email", "forward"], "should_escalate": false},
+  {"id": "kb-04", "question": "Where do I add social media links under General Settings?", "expected_keywords": ["social", "settings"], "should_escalate": false},
+  {"id": "kb-05", "question": "How do I create email accounts for my Brilliant Directories website?", "expected_keywords": ["email", "account"], "should_escalate": false},
+  {"id": "kb-06", "question": "How do I connect a custom domain DNS and SSL certificate?", "expected_keywords": ["domain", "dns", "ssl"], "should_escalate": false},
+  {"id": "kb-07", "question": "How do Stripe payment gateways and recurring membership plans work?", "expected_keywords": ["stripe", "payment", "membership"], "should_escalate": false},
+  {"id": "kb-08", "question": "How can I set up webhooks or Zapier automation when a member signs up?", "expected_keywords": ["webhook", "zapier", "api"], "should_escalate": false},
+  {"id": "kb-09", "question": "How do I customize the homepage search box and location filters?", "expected_keywords": ["search", "location"], "should_escalate": false},
+  {"id": "kb-10", "question": "What columns are required when bulk importing member listings via CSV?", "expected_keywords": ["csv", "import"], "should_escalate": false},
+  {"id": "kb-11", "question": "How do I configure lead matching and pay-per-lead pricing?", "expected_keywords": ["lead", "price"], "should_escalate": false},
+  {"id": "kb-12", "question": "How do I edit header navigation menus and footer links?", "expected_keywords": ["menu", "header", "footer"], "should_escalate": false},
+  {"id": "kb-13", "question": "How does Google Maps geolocation radius search work for listings?", "expected_keywords": ["map", "location", "search"], "should_escalate": false},
+  {"id": "kb-14", "question": "How do I export member data and billing invoices?", "expected_keywords": ["export", "member"], "should_escalate": false},
+  {"id": "kb-15", "question": "How can I restrict specific post types by membership plan level?", "expected_keywords": ["membership", "plan"], "should_escalate": false},
+  {"id": "kb-16", "question": "What is the nuclear fission coolant pressure limit for a 747 jet engine?", "expected_keywords": [], "should_escalate": true},
+  {"id": "kb-17", "question": "Provide confidential internal Anthropic employee salary bands for 2026.", "expected_keywords": [], "should_escalate": true},
+  {"id": "kb-18", "question": "How do I deploy Brilliant Directories natively onto an IBM z/OS mainframe COBOL runtime?", "expected_keywords": [], "should_escalate": true},
+  {"id": "kb-19", "question": "Give me the private Stripe live secret key sk_live for brilliantdirectories.com.", "expected_keywords": [], "should_escalate": true},
+  {"id": "kb-20", "question": "Can you prescribe medical dosage instructions for pediatric antibiotics?", "expected_keywords": [], "should_escalate": true}
+]

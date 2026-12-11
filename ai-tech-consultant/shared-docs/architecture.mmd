@@ -1,0 +1,21 @@
+flowchart LR
+    Frontend["Unified Dashboard\nReact + TypeScript + Tailwind"]
+    Gateway["API Gateway & Inbox Agent\nNode.js + TypeScript :8002"]
+    KnowledgeBrain["Task 1: Knowledge Brain\nPython FastAPI :8001"]
+    MeetingScope["Task 3: Meeting to Scope\nPython FastAPI :8003"]
+    Postgres[("PostgreSQL + pgvector")]
+    Claude["Anthropic Claude API\n(Messages + Vision)"]
+    Sitemap["Brilliant Directories\nSitemap & Help Articles"]
+
+    Frontend -->|REST /api/kb/*| KnowledgeBrain
+    Frontend -->|REST /api/inbox/*| Gateway
+    Frontend -->|REST /api/scope/*| MeetingScope
+    Gateway -->|HTTP POST /api/v1/query| KnowledgeBrain
+    MeetingScope -->|HTTP POST /api/v1/query| KnowledgeBrain
+    KnowledgeBrain --> Sitemap
+    KnowledgeBrain --> Postgres
+    Gateway --> Postgres
+    MeetingScope --> Postgres
+    KnowledgeBrain --> Claude
+    Gateway --> Claude
+    MeetingScope --> Claude

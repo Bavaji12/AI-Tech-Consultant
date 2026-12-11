@@ -1,0 +1,22 @@
+[
+  {"id": "sc-01", "type": "discovery", "transcript": "Client: We need to import 1,500 member listings via CSV.\nConsultant: Agreed, we will also configure Stripe monthly billing.", "min_reqs": 2},
+  {"id": "sc-02", "type": "discovery", "transcript": "Client: Must support custom domain SSL and Cloudflare DNS.\nClient: Need Google Maps radius search on homepage.", "min_reqs": 2},
+  {"id": "sc-03", "type": "discovery", "transcript": "Client: We require Zapier webhook triggers on new member signups.\nClient: Also restrict Events posting to Gold membership plan.", "min_reqs": 2},
+  {"id": "sc-04", "type": "discovery", "transcript": "Client: Need mass email newsletter campaigns for active members.\nConsultant: Confirmed for Phase 1. Waiting on Mailgun/SPF credentials.", "min_reqs": 1},
+  {"id": "sc-05", "type": "discovery", "transcript": "Client: Must export paid Stripe invoices for accounting.\nClient: Need email forwarders for info@ and sales@.", "min_reqs": 2},
+  {"id": "sc-06", "type": "discovery", "transcript": "Client: We need pay-per-lead pricing set at $25 per accepted lead.\nClient: Need homepage search box with category dropdown.", "min_reqs": 2},
+  {"id": "sc-07", "type": "discovery", "transcript": "Client: Require custom Kubernetes video transcoding cluster inside PHP.\nConsultant: Flagged as custom extension.", "min_reqs": 1},
+  {"id": "sc-08", "type": "discovery", "transcript": "Client: Want social media links in General Settings and header menu edits.\nConsultant: TBD on exact Twitter handle.", "min_reqs": 1},
+  {"id": "sc-09", "type": "discovery", "transcript": "Client: Need member category CSV import with top and sub categories.\nClient: Must enable Google Places location autocomplete.", "min_reqs": 2},
+  {"id": "sc-10", "type": "discovery", "transcript": "Client: Want 14-day Stripe free trial before first charge.\nClient: Need XML sitemap submission for SEO.", "min_reqs": 2},
+  {"id": "sc-11", "type": "discovery", "transcript": "Client: Must hide phone numbers from non-logged-in visitors.\nClient: Need member star ratings with admin moderation.", "min_reqs": 2},
+  {"id": "sc-12", "type": "discovery", "transcript": "Client: We want custom CSS cards on search results.\nClient: Need dedicated staff email accounts.", "min_reqs": 2},
+  {"id": "sc-13", "type": "followup_diff", "baseline": "Client: Need CSV member import.\nClient: Need Stripe monthly plans.", "followup": "Client: Need CSV member import.\nClient: Need Stripe monthly plans.\nClient: Also add Zapier webhook integration for HubSpot.", "expected_added_min": 1},
+  {"id": "sc-14", "type": "followup_diff", "baseline": "Client: Need CSV member import.\nClient: Need Google Maps radius search.", "followup": "Client: Need CSV member import.", "expected_removed_min": 1},
+  {"id": "sc-15", "type": "followup_diff", "baseline": "Client: Need basic Stripe monthly plan at $29.\nClient: Need CSV import.", "followup": "Client: Need Stripe annual and monthly plans with 14-day free trial and webhook verification.\nClient: Need CSV import.", "expected_modified_or_added_min": 1},
+  {"id": "sc-16", "type": "discovery", "transcript": "Client: Need automated lead matching by ZIP code radius.\nClient: Waiting on Stripe live keys from finance.", "min_reqs": 1},
+  {"id": "sc-17", "type": "discovery", "transcript": "Client: Want multi-currency display with USD Stripe settlement.\nClient: Need footer 4-column menu links.", "min_reqs": 2},
+  {"id": "sc-18", "type": "discovery", "transcript": "Client: Must rotate API keys and lock down webhooks.\nClient: Need reCAPTCHA on contact forms.", "min_reqs": 2},
+  {"id": "sc-19", "type": "discovery", "transcript": "Client: Want CSV export including custom license number fields.\nConsultant: Agreed for Phase 1 delivery.", "min_reqs": 1},
+  {"id": "sc-20", "type": "discovery", "transcript": "Client: Need full staging-to-live domain migration with SSL.\nClient: Need email campaign segmentation by expired plan.", "min_reqs": 2}
+]
