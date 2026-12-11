@@ -112,3 +112,24 @@ Services:
 
 - **Frontend (`frontend/`)**: Deploy to Vercel using `frontend/vercel.json`. Set `VITE_API_BASE_URL` to the gateway/backend URL.
 - **Backends (`render.yaml`)**: Deploy `task1-knowledge-brain`, `task2-inbox-agent`, `task3-meeting-to-scope`, and managed PostgreSQL (`pgvector`) on Render via `render.yaml`.
+
+---
+
+## Verified Tests & Measured Evaluation Results
+
+### Automated Unit & Integration Tests
+- **Task 1 (`task1-knowledge-brain/tests/test_knowledge_brain.py`)**: `4/4` passed (`unittest`) — SSRF guard, HTML/table/screenshot parsing, incremental crawl hash skip, RAG citations, and low-similarity escalation.
+- **Task 2 (`task2-inbox-agent/tests/inboxAgent.test.ts`)**: `2/2` passed (`tsx --test`) — 52 seeded customer emails, HTTP Knowledge Brain query, 20-consecutive-unchanged-draft auto-send threshold, edit reset, and permanent human lock on sensitive emails.
+- **Task 3 (`task3-meeting-to-scope/tests/test_meeting_scope.py`)**: `2/2` passed (`unittest`) — 5-agent pipeline, Task 1 feasibility checks, proposal approval gate, and follow-up scope diff change reports.
+
+### 60-Case Benchmark (`shared-docs/run_evals.py` + `POST /api/evals/run`)
+Measured locally in `offline-baseline` mode (before setting `ANTHROPIC_API_KEY`):
+
+| Application | Cases Passed | Avg Quality | Avg Latency |
+| :--- | :---: | :---: | :---: |
+| Task 1: Knowledge Brain | `18/20` | `0.858` | `203–205 ms` |
+| Task 2: Inbox Agent | `15/20` | `0.900` | `198–214 ms` |
+| Task 3: Meeting to Scope | `20/20` | `1.000` | `271–272 ms` |
+
+Set `ANTHROPIC_API_KEY` in `.env` and re-run **Run 60-Case Benchmark** inside the **Evaluation Results** tab to compare live `claude-sonnet-4-5-20250929` vs `claude-haiku-4-5-20251001` quality, latency, and token cost.
+
